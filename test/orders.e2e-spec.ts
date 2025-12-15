@@ -131,7 +131,7 @@ describe('Orders (e2e)', () => {
             },
           ],
         })
-        .expect(404);
+        .expect(400);
     });
   });
 
@@ -142,10 +142,13 @@ describe('Orders (e2e)', () => {
         .set('Authorization', `Bearer ${customerToken}`)
         .expect(200)
         .expect((res) => {
-          expect(Array.isArray(res.body)).toBe(true);
-          if (res.body.length > 0) {
-            expect(res.body[0]).toHaveProperty('id');
-            expect(res.body[0]).toHaveProperty('status');
+          expect(res.body).toHaveProperty('data');
+          expect(res.body).toHaveProperty('total');
+          expect(res.body).toHaveProperty('page');
+          expect(Array.isArray(res.body.data)).toBe(true);
+          if (res.body.data.length > 0) {
+            expect(res.body.data[0]).toHaveProperty('id');
+            expect(res.body.data[0]).toHaveProperty('status');
           }
         });
     });
@@ -160,7 +163,8 @@ describe('Orders (e2e)', () => {
         .set('Authorization', `Bearer ${adminToken}`)
         .expect(200)
         .expect((res) => {
-          expect(Array.isArray(res.body)).toBe(true);
+          expect(res.body).toHaveProperty('data');
+          expect(Array.isArray(res.body.data)).toBe(true);
         });
     });
 

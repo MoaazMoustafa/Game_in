@@ -200,7 +200,7 @@ describe('Products (e2e)', () => {
         })
         .expect(200)
         .expect((res) => {
-          expect(res.body.price).toBe('149.99');
+          expect(res.body.price).toBe(149.99);
         });
     });
 
